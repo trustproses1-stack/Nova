@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Perkakas Aman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2ef;--card:#fff;--ink:#14302b;--mute:#5a6e68;--line:#cfdad5;--acc:#3a3fd4;--acc-ink:#fff;--ok:#1d7a4a;--warn:#a86400;--bad:#c4301f;--okbg:#e0f2e8;--warnbg:#fbefd5;--badbg:#fbe1dc;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1c1a;--card:#162a27;--ink:#e4eeea;--mute:#9bb3ab;--line:#2a443f;--acc:#8d90ff;--acc-ink:#10124a;--ok:#6fd9a0;--warn:#f0b955;--bad:#ff8a78;--okbg:#17382b;--warnbg:#3b2f14;--badbg:#401f1a}}
+:root[data-theme="dark"]{--bg:#0e1c1a;--card:#162a27;--ink:#e4eeea;--mute:#9bb3ab;--line:#2a443f;--acc:#8d90ff;--acc-ink:#10124a;--ok:#6fd9a0;--warn:#f0b955;--bad:#ff8a78;--okbg:#17382b;--warnbg:#3b2f14;--badbg:#401f1a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+h1{font:800 clamp(2rem,7vw,3.2rem)/1.05 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 10px;letter-spacing:-.02em}
+h2{font:800 1.3rem/1.2 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 24px;max-width:56ch}
+nav{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+nav button{font:inherit;font-weight:600;padding:10px 16px;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+section[hidden]{display:none}
+p.hint{color:var(--mute);font-size:.92rem;margin:0 0 14px}
+input[type=text],input[type=email],input[type=password]{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row input{flex:1 1 220px;width:auto}
+.btn{font:inherit;font-weight:700;padding:12px 20px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);cursor:pointer}
+.btn.sec{background:transparent;color:var(--ink);border:2px solid var(--line);padding:8px 14px;font-weight:600}
+.verdict{margin-top:18px;padding:14px 16px;border-radius:12px;font-weight:700}
+.verdict.ok{background:var(--okbg);color:var(--ok)}.verdict.warn{background:var(--warnbg);color:var(--warn)}.verdict.bad{background:var(--badbg);color:var(--bad)}
+.verdict small{display:block;font-weight:500;color:var(--ink);margin-top:2px}
+ul.f{list-style:none;margin:12px 0 0;padding:0}
+ul.f li{padding:9px 0;border-top:1px solid var(--line);display:flex;gap:10px}
+ul.f b{flex:0 0 auto;min-width:3.2em;color:var(--bad)}
+ul.f li.g b{color:var(--ok)}
+.list{margin-top:14px;display:grid;gap:6px}
+.item{display:flex;gap:8px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:8px 8px 8px 12px;word-break:break-all}
+.item code{font:.95rem ui-monospace,Menlo,Consolas,monospace}
+label.opt{display:inline-flex;gap:6px;align-items:center;margin:0 14px 10px 0}
+.pw{margin:14px 0;font:1.15rem ui-monospace,Menlo,Consolas,monospace;word-break:break-all;padding:14px;border:2px dashed var(--line);border-radius:10px}
+.note{margin-top:26px;font-size:.88rem;color:var(--mute);border-left:3px solid var(--line);padding-left:12px}
+h3{font:700 1rem system-ui,sans-serif;margin:20px 0 8px}
+.item{flex-wrap:wrap}
+a.btn{text-decoration:none;display:inline-block}
+.addr{font:1.1rem ui-monospace,Menlo,Consolas,monospace;word-break:break-all;padding:12px;border:2px dashed var(--line);border-radius:10px;margin:12px 0}
+.m{padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.m b{display:block}.m small{color:var(--mute)}
+#tmbody{white-space:pre-wrap;word-break:break-word}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:99px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+<div class="wrap" id="auth">
+<h1>Perkakas Aman</h1>
+<p class="lead">Masuk dulu untuk membuka alat-alatnya. Akun disimpan di browser perangkat ini saja, tidak dikirim ke server mana pun.</p>
+<section>
+<h2>Masuk atau daftar</h2>
+<p class="hint">Belum punya akun? Isi nama pengguna dan sandi, lalu tekan Daftar.</p>
+<input type="text" id="au" placeholder="nama pengguna" aria-label="Nama pengguna" autocomplete="username" style="margin-bottom:8px">
+<input type="password" id="ap" placeholder="sandi (minimal 8 karakter)" aria-label="Sandi" autocomplete="current-password">
+<p class="hint" id="am" role="alert" style="color:var(--bad);margin:10px 0 0"></p>
+<div class="row" style="margin-top:12px"><button class="btn" id="li">Masuk</button><button class="btn sec" id="rg">Daftar akun baru</button></div>
+</section>
+</div>
+
+<div class="wrap" id="app" hidden>
+<h1>Perkakas Aman</h1>
+<div class="row" style="margin-bottom:14px;align-items:center"><span>Masuk sebagai <b id="who"></b></span><button class="btn sec" id="out">Keluar</button></div>
+<p class="lead">Tiga alat kecil untuk menjaga akunmu: cek link mencurigakan, buat alias Gmail untuk daftar-daftar, dan bikin sandi acak. Semua jalan di browsermu, tidak ada data yang dikirim ke mana pun.</p>
+
+<nav role="tablist" aria-label="Pilih alat">
+<button role="tab" aria-selected="true" data-t="link">Cek link</button>
+<button role="tab" aria-selected="false" data-t="mail">Alias Gmail</button>
+<button role="tab" aria-selected="false" data-t="tmp">Email sementara</button>
+<button role="tab" aria-selected="false" data-t="pass">Buat sandi</button>
+<button role="tab" aria-selected="false" data-t="txt">Alat teks</button>
+<button role="tab" aria-selected="false" data-t="misc">Alat lain</button>
+</nav>
+
+<section id="link">
+<h2>Cek link phishing</h2>
+<p class="hint">Tempel link yang kamu terima lewat WhatsApp, SMS, atau email. Link tidak dibuka, hanya dianalisis polanya.</p>
+<div class="row"><input type="text" id="url" placeholder="contoh: http://bca-verifikasi.top/login" aria-label="Link yang dicek" autocomplete="off"><button class="btn" id="go">Periksa</button></div>
+<div id="res" aria-live="polite"></div>
+</section>
+
+<section id="mail" hidden>
+<h2>Alias Gmail</h2>
+<p class="hint">Gmail menganggap <code>nama+toko@gmail.com</code> dan <code>n.a.m.a@gmail.com</code> sama dengan <code>nama@gmail.com</code>. Pakai satu alias per situs: kalau ada spam, kamu tahu siapa yang membocorkan.</p>
+<input type="text" id="lb" placeholder="Untuk apa? (opsional, misal Free Fire)" aria-label="Label alias" style="margin-bottom:8px">
+<div class="row"><input type="email" id="gm" placeholder="emailkamu@gmail.com" aria-label="Alamat Gmail" autocomplete="off"><button class="btn" id="mk">Buat email sekarang</button></div>
+<h3>Alias aktif</h3>
+<p class="hint">Tombol Buka inbox membuka Gmail yang sudah disaring ke alias itu, jadi terasa seperti kotak masuk sendiri. Kalau Gmailmu bukan akun pertama di browser, pilih akun yang benar setelah terbuka.</p>
+<div class="list" id="sv"></div>
+<h3>Pilihan alias lain</h3>
+<div class="list" id="al" aria-live="polite"></div>
+<p class="note">Alias ini benar-benar berfungsi: email yang dikirim ke sana masuk ke inbox Gmailmu sendiri, tanpa daftar apa pun. Buka <a href="https://mail.google.com" target="_blank" rel="noopener">Gmail</a> untuk melihatnya. Kalau mau inbox sementara yang terpisah dan bisa dibuang, pakai layanan khusus seperti <a href="https://mail.tm" target="_blank" rel="noopener">mail.tm</a> atau <a href="https://www.guerrillamail.com" target="_blank" rel="noopener">Guerrilla Mail</a>, karena menerima email butuh server yang tidak bisa dijalankan di halaman ini.</p>
+</section>
+
+<section id="tmp" hidden>
+<h2>Email sementara</h2>
+<p class="hint">Alamat email asli yang bisa menerima pesan, lalu dibuang kapan saja. Memakai layanan mail.tm, jadi butuh koneksi ke sana.</p>
+<div id="tmhome"><button class="btn" id="tmk">Buat email sementara</button><p id="tme" class="hint" role="alert" style="color:var(--bad);margin-top:10px"></p></div>
+<div id="tmbox" hidden>
+<div>Alamat emailmu:</div><div class="addr" id="tmad"></div>
+<div class="row"><button class="btn sec" id="tmcp">Salin</button><button class="btn sec" id="tmrf">Muat ulang</button><button class="btn sec" id="tmdel">Hapus email ini</button><span class="hint" id="tmst" style="margin:0"></span></div>
+<h3>Kotak masuk</h3>
+<div id="tmls"></div>
+</div>
+<div id="tmrd" hidden><button class="btn sec" id="tmbk">Kembali</button><h3 id="tmsj"></h3><p class="hint" id="tmfr"></p><div id="tmbody"></div></div>
+</section>
+
+<section id="pass" hidden>
+<h2>Pembuat sandi</h2>
+<p class="hint">Dibuat acak langsung di perangkatmu.</p>
+<label class="opt">Panjang: <b id="lv">16</b><input type="range" id="len" min="8" max="40" value="16" aria-label="Panjang sandi"></label><br>
+<label class="opt"><input type="checkbox" id="cU" checked> Huruf besar</label>
+<label class="opt"><input type="checkbox" id="cN" checked> Angka</label>
+<label class="opt"><input type="checkbox" id="cS" checked> Simbol</label>
+<div class="pw" id="pw" aria-live="polite"></div>
+<div class="row"><button class="btn" id="gp">Buat baru</button><button class="btn sec" id="cp">Salin</button></div>
+</section>
+
+<section id="txt" hidden>
+<h2>Alat teks</h2>
+<p class="hint">Cek kekuatan sandi, ubah Base64, encode URL, dan hitung SHA-256. Semua lokal di browsermu.</p>
+<h3>Kekuatan sandi</h3>
+<input type="text" id="sp" placeholder="ketik sandi untuk dites" aria-label="Sandi yang dites" autocomplete="off">
+<div id="sr" class="verdict warn" style="margin-top:10px">Belum ada yang diketik</div>
+<h3>Teks, Base64, URL, hash</h3>
+<input type="text" id="tx" placeholder="tulis teks atau hasil yang mau diterjemahkan" aria-label="Teks" autocomplete="off">
+<div class="row" style="margin-top:8px"><button class="btn sec" data-o="b64e">Ke Base64</button><button class="btn sec" data-o="b64d">Dari Base64</button><button class="btn sec" data-o="ue">Encode URL</button><button class="btn sec" data-o="ud">Decode URL</button><button class="btn sec" data-o="sha">SHA-256</button></div>
+<div class="pw" id="to" aria-live="polite" style="min-height:3em"></div>
+<button class="btn sec" id="tc">Salin hasil</button>
+</section>
+
+<section id="misc" hidden>
+<h2>Alat lain</h2>
+<h3>Pembuat QR</h3>
+<div class="row"><input type="text" id="qt" placeholder="teks atau link" aria-label="Isi QR" autocomplete="off"><button class="btn" id="qg">Buat QR</button></div>
+<div id="qr" hidden style="background:#fff;color:#000;display:inline-block;padding:10px;margin-top:10px;border-radius:8px"></div>
+<h3>Nama pengguna acak</h3>
+<button class="btn" id="ug">Buat nama</button>
+<div class="list" id="un"></div>
+<h3>Cek berkas unduhan (SHA-256)</h3>
+<p class="hint">Pilih berkas, lalu bandingkan hash-nya dengan yang tertulis di situs resmi. Berkas tidak diunggah ke mana pun.</p>
+<input type="file" id="fl" aria-label="Pilih berkas">
+<input type="text" id="fc" placeholder="tempel hash resmi (opsional)" aria-label="Hash resmi" style="margin-top:8px" autocomplete="off">
+<div class="pw" id="fo" style="min-height:3em;white-space:pre-wrap"></div>
+</section>
+
+<p class="note">Pemeriksa link memakai aturan sederhana, bukan database ancaman. Hasil Aman bukan jaminan: kalau ragu, jangan klik, buka situs resminya langsung dari browser.</p>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1400)}
+function copy(txt){
+  const done=()=>toast('Tersalin');
+  const fb=()=>{const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){toast('Gagal menyalin')}a.remove()};
+  try{navigator.clipboard.writeText(txt).then(done,fb)}catch(e){fb()}
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  ['link','mail','tmp','pass','txt','misc'].forEach(id=>$(id).hidden=id!==b.dataset.t);
+});
+
+/* ---------- Cek link ---------- */
+const BRANDS={
+ bca:['bca.co.id','klikbca.com'],bri:['bri.co.id'],bni:['bni.co.id'],mandiri:['bankmandiri.co.id'],
+ gopay:['gojek.com','gopay.co.id'],dana:['dana.id'],ovo:['ovo.id'],shopee:['shopee.co.id','shopee.com'],
+ tokopedia:['tokopedia.com'],google:['google.com','google.co.id'],facebook:['facebook.com'],
+ instagram:['instagram.com'],whatsapp:['whatsapp.com','wa.me'],paypal:['paypal.com'],apple:['apple.com'],
+ microsoft:['microsoft.com'],netflix:['netflix.com'],tiktok:['tiktok.com'],telkomsel:['telkomsel.com'],
+ garena:['garena.com'],freefire:['freefiremobile.com'],roblox:['roblox.com'],steam:['steampowered.com']
+};
+const BADTLD=['xyz','top','click','zip','tk','ml','ga','cf','gq','icu','buzz','monster','cfd','sbs','rest','cyou','work','shop'];
+const SHORT=['bit.ly','tinyurl.com','t.co','cutt.ly','is.gd','s.id','rb.gy','shorturl.at','ow.ly','tiny.cc'];
+const WORDS=['login','signin','verify','verifikasi','update','secure','akun','account','hadiah','klaim','gratis','undian','blokir','suspend','password','sandi','bonus','promo','giveaway','confirm','wallet'];
+function regDomain(h){const p=h.split('.');if(p.length<=2)return h;const sl=['co','com','or','go','ac','web','net','my'];
+  return (p[p.length-2].length<=3&&sl.includes(p[p.length-2])&&p[p.length-1].length===2)?p.slice(-3).join('.'):p.slice(-2).join('.')}
+function analyze(raw){
+  let s=raw.trim();if(!s)return null;
+  const hasScheme=/^[a-z][a-z0-9+.-]*:\/\//i.test(s);
+  let u;try{u=new URL(hasScheme?s:'http://'+s)}catch(e){return{err:true}}
+  const host=u.hostname.toLowerCase(),reg=regDomain(host),tld=host.split('.').pop(),full=(u.pathname+u.search).toLowerCase();
+  const out=[];const add=(p,t)=>out.push({p,t});
+  if(u.protocol==='http:')add(15,'Tidak memakai HTTPS, data yang kamu ketik tidak terenkripsi.');
+  if(/^\d{1,3}(\.\d{1,3}){3}$/.test(host)||/^\[/.test(host))add(40,'Alamatnya berupa angka IP, bukan nama situs. Situs resmi hampir tidak pernah begini.');
+  if(host.includes('xn--'))add(35,'Memakai punycode (xn--), trik untuk meniru huruf situs lain.');
+  if(/[^\x00-\x7f]/.test(raw))add(30,'Ada karakter non-ASCII yang bisa menyamarkan huruf asli.');
+  if(u.username||s.includes('@'))add(35,'Ada tanda @ di link. Bagian sebelum @ diabaikan dan sering dipakai menipu.');
+  if(SHORT.includes(host))add(20,'Link pendek menyembunyikan tujuan asli. Buka dulu lewat pratinjau pemendeknya.');
+  if(BADTLD.includes(tld))add(20,'Akhiran .'+tld+' sering dipakai situs penipuan murah.');
+  if(host.split('.').length>4)add(15,'Terlalu banyak subdomain, biasanya untuk menumpuk nama merek palsu.');
+  const hy=(host.match(/-/g)||[]).length;if(hy>=2)add(15,'Nama situs berisi '+hy+' tanda hubung, pola umum situs tiruan.');
+  for(const k in BRANDS){
+    if(host.includes(k)&&!BRANDS[k].includes(reg)){add(40,'Memuat nama "'+k+'" tapi domain aslinya '+reg+', bukan milik '+k+'.');break}
+  }
+  if(/[a-z][0-9][a-z]/.test(reg.split('.')[0])&&/(0|1|3|5)/.test(reg.split('.')[0]))add(10,'Ada angka di tengah huruf, mungkin meniru ejaan merek (misal 0 untuk o).');
+  const hit=WORDS.filter(w=>(host+full).includes(w));
+  if(hit.length)add(Math.min(25,8*hit.length),'Memuat kata pancingan: '+hit.slice(0,4).join(', ')+'.');
+  if(/\.(apk|exe|scr|bat|msi|jar)(\?|$)/.test(full))add(35,'Link langsung mengunduh berkas yang bisa dijalankan ('+full.match(/\.(apk|exe|scr|bat|msi|jar)/)[0]+').');
+  if(u.port&&!['80','443'].includes(u.port))add(10,'Memakai port tidak biasa ('+u.port+').');
+  if(s.length>100)add(10,'Link sangat panjang, sering dipakai menyembunyikan tujuan.');
+  const score=Math.min(100,out.reduce((a,b)=>a+b.p,0));
+  return{host,reg,score,out,https:u.protocol==='https:'};
+}
+$('go').onclick=run;$('url').onkeydown=e=>{if(e.key==='Enter')run()};
+function run(){
+  const box=$('res');box.textContent='';
+  const r=analyze($('url').value);
+  if(!r){box.textContent='';return}
+  const v=document.createElement('div');
+  if(r.err){v.className='verdict warn';v.textContent='Link tidak terbaca. Periksa lagi penulisannya.';box.appendChild(v);return}
+  const lvl=r.score<20?['ok','Tidak ada tanda bahaya yang jelas','Tetap hati-hati. Pastikan kamu memang mengharapkan link ini.']:r.score<50?['warn','Waspada','Ada beberapa tanda mencurigakan. Jangan masukkan sandi atau data pribadi.']:['bad','Kemungkinan besar phishing','Jangan klik dan jangan isi data apa pun. Laporkan atau hapus pesannya.'];
+  v.className='verdict '+lvl[0];v.textContent=lvl[1]+' (skor risiko '+r.score+'/100)';
+  const sm=document.createElement('small');sm.textContent=lvl[2];v.appendChild(sm);box.appendChild(v);
+  const info=document.createElement('p');info.className='hint';info.style.marginTop='12px';info.textContent='Domain utama yang terbaca: '+r.reg;box.appendChild(info);
+  const ul=document.createElement('ul');ul.className='f';
+  r.out.forEach(o=>{const li=document.createElement('li');const b=document.createElement('b');b.textContent='+'+o.p;const t=document.createElement('span');t.textContent=o.t;li.append(b,t);ul.appendChild(li)});
+  if(r.https){const li=document.createElement('li');li.className='g';const b=document.createElement('b');b.textContent='OK';const t=document.createElement('span');t.textContent='Memakai HTTPS. Ini bukan tanda aman, situs penipuan juga bisa memakainya.';li.append(b,t);ul.appendChild(li)}
+  box.appendChild(ul);
+}
+
+/* ---------- Alias Gmail ---------- */
+function item(txt){const d=document.createElement('div');d.className='item';const c=document.createElement('code');c.textContent=txt;const b=document.createElement('button');b.className='btn sec';b.textContent='Salin';b.onclick=()=>copy(txt);d.append(c,b);return d}
+$('mk').onclick=()=>{
+  const box=$('al');box.textContent='';
+  const m=$('gm').value.trim().toLowerCase().match(/^([a-z0-9._+-]+)@(gmail\.com|googlemail\.com)$/);
+  if(!m){const p=document.createElement('p');p.className='hint';p.textContent='Masukkan alamat Gmail yang valid, misalnya nama@gmail.com.';box.appendChild(p);return}
+  const base=m[1].split('+')[0].replace(/\./g,'');
+  try{localStorage.setItem('gm',m[1]+'@'+m[2])}catch(e){}
+  const rt=Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join('');
+  const first=item(base+'+'+rt+'@gmail.com');saveAlias(base+'+'+rt+'@gmail.com',$('lb').value.trim());first.style.fontWeight='700';first.style.borderColor='var(--acc)';box.appendChild(first);
+  const mh=document.createElement('p');mh.className='hint';mh.textContent='Alias di atas siap dipakai sekarang. Lainnya, kalau kamu butuh pilihan:';box.appendChild(mh);
+  ['daftar','game','belanja','promo','medsos','kerja','coba'].forEach(t=>box.appendChild(item(base+'+'+t+'@gmail.com')));
+  const seen=new Set();
+  for(let i=1;i<base.length&&seen.size<5;i++){seen.add(base.slice(0,i)+'.'+base.slice(i))}
+  seen.forEach(x=>box.appendChild(item(x+'@gmail.com')));
+};
+
+/* ---------- Sandi ---------- */
+const LV=$('len');LV.oninput=()=>{$('lv').textContent=LV.value;gen()};
+['cU','cN','cS'].forEach(i=>$(i).onchange=gen);
+function gen(){
+  let set='abcdefghijkmnopqrstuvwxyz';
+  const need=[set];
+  if($('cU').checked){const x='ABCDEFGHJKLMNPQRSTUVWXYZ';set+=x;need.push(x)}
+  if($('cN').checked){const x='23456789';set+=x;need.push(x)}
+  if($('cS').checked){const x='!@#$%^&*-_=+?';set+=x;need.push(x)}
+  const n=+LV.value,rnd=m=>{const a=new Uint32Array(1);const lim=Math.floor(4294967296/m)*m;do{crypto.getRandomValues(a)}while(a[0]>=lim);return a[0]%m};
+  const chars=need.map(g=>g[rnd(g.length)]);
+  while(chars.length<n)chars.push(set[rnd(set.length)]);
+  for(let i=chars.length-1;i>0;i--){const j=rnd(i+1);[chars[i],chars[j]]=[chars[j],chars[i]]}
+  $('pw').textContent=chars.join('');
+}
+$('gp').onclick=gen;$('cp').onclick=()=>copy($('pw').textContent);
+gen();
+try{const sv=localStorage.getItem('gm');if(sv)$('gm').value=sv}catch(e){}
+
+/* ---------- Alat teks ---------- */
+$('sp').oninput=()=>{
+  const p=$('sp').value,r=$('sr');
+  if(!p){r.className='verdict warn';r.textContent='Belum ada yang diketik';return}
+  let pool=0;if(/[a-z]/.test(p))pool+=26;if(/[A-Z]/.test(p))pool+=26;if(/[0-9]/.test(p))pool+=10;if(/[^a-zA-Z0-9]/.test(p))pool+=32;
+  let e=p.length*Math.log2(pool||1);
+  const common=['password','123456','qwerty','admin','sandi','indonesia','12345678','111111','abc123','iloveyou'];
+  if(common.some(c=>p.toLowerCase().includes(c))){e=Math.min(e,25)}
+  if(/^(.)\1+$/.test(p))e=Math.min(e,10);
+  const l=e<40?['bad','Lemah']:e<60?['warn','Sedang']:e<80?['ok','Kuat']:['ok','Sangat kuat'];
+  r.className='verdict '+l[0];r.textContent=l[1]+' (kira-kira '+Math.round(e)+' bit). Panjang dan acak lebih penting daripada simbol.';
+};
+document.querySelectorAll('[data-o]').forEach(b=>b.onclick=async()=>{
+  const v=$('tx').value,o=b.dataset.o,out=$('to');
+  try{
+    if(o==='b64e'){let s='';new TextEncoder().encode(v).forEach(x=>s+=String.fromCharCode(x));out.textContent=btoa(s)}
+    else if(o==='b64d'){const s=atob(v.trim());out.textContent=new TextDecoder().decode(Uint8Array.from(s,c=>c.charCodeAt(0)))}
+    else if(o==='ue')out.textContent=encodeURIComponent(v);
+    else if(o==='ud')out.textContent=decodeURIComponent(v);
+    else{const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));out.textContent=Array.from(new Uint8Array(h),x=>x.toString(16).padStart(2,'0')).join('')}
+  }catch(e){out.textContent='Input tidak valid untuk operasi ini.'}
+});
+$('tc').onclick=()=>copy($('to').textContent);
+
+/* ---------- Alat lain ---------- */
+$('qg').onclick=()=>{const t=$('qt').value.trim(),b=$('qr');b.textContent='';if(!t){b.hidden=true;return}b.hidden=false;if(typeof QRCode==='undefined'){b.textContent='Pustaka QR gagal dimuat.';return}new QRCode(b,{text:t,width:200,height:200})};
+const W1=['Bayangan','Elang','Petir','Naga','Kilat','Garuda','Rimba','Badai','Macan','Samudra','Rajawali','Bara'],W2=['Sakti','Gesit','Biru','Hitam','Perkasa','Senyap','Api','Es','Baja','Fajar','Liar','Emas'];
+$('ug').onclick=()=>{const bx=$('un');bx.textContent='';const r=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n;for(let i=0;i<6;i++)bx.appendChild(item(W1[r(12)]+W2[r(12)]+(10+r(90))))};
+let fh='';
+function cmp(){if(!fh)return;const c=$('fc').value.trim().toLowerCase().replace(/\s/g,'');$('fo').textContent=fh+(c?(c===fh?'\n\nCocok dengan hash resmi.':'\n\nTIDAK cocok. Jangan pasang berkas ini.'):'')}
+$('fl').onchange=async()=>{const f=$('fl').files[0];if(!f)return;if(f.size>300*1024*1024){$('fo').textContent='Berkas terlalu besar (maksimal 300 MB).';return}$('fo').textContent='Menghitung...';fh=hex(await crypto.subtle.digest('SHA-256',await f.arrayBuffer()));cmp()};
+$('fc').oninput=cmp;
+
+/* ---------- Login & alias tersimpan ---------- */
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('');
+async function hashPw(p,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);return hex(await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(salt),iterations:100000,hash:'SHA-256'},k,256))}
+let me=null;
+function users(){try{return JSON.parse(LS.get('pa_users')||'{}')}catch(e){return{}}}
+function enter(n){me=n;LS.set('pa_session',n);$('auth').hidden=true;$('app').hidden=false;$('who').textContent=n;$('ap').value='';renderSaved();tmLoad()}
+async function doAuth(reg){
+  const n=$('au').value.trim().toLowerCase(),p=$('ap').value,m=$('am');m.textContent='';
+  if(!/^[a-z0-9_]{3,20}$/.test(n)){m.textContent='Nama pengguna 3 sampai 20 karakter: huruf, angka, atau garis bawah.';return}
+  const us=users();
+  try{
+    if(reg){
+      if(p.length<8){m.textContent='Sandi minimal 8 karakter.';return}
+      if(us[n]){m.textContent='Nama pengguna sudah dipakai di perangkat ini. Tekan Masuk.';return}
+      const salt=hex(crypto.getRandomValues(new Uint8Array(16)));
+      us[n]={salt,h:await hashPw(p,salt)};
+      if(!LS.set('pa_users',JSON.stringify(us))){m.textContent='Browser menolak menyimpan akun. Matikan mode privat lalu coba lagi.';return}
+      enter(n);
+    }else{
+      const u=us[n];
+      if(!u||await hashPw(p,u.salt)!==u.h){m.textContent='Nama pengguna atau sandi salah.';return}
+      enter(n);
+    }
+  }catch(e){m.textContent='Terjadi masalah saat memproses sandi. Coba lagi.'}
+}
+$('li').onclick=()=>doAuth(false);$('rg').onclick=()=>doAuth(true);
+$('ap').onkeydown=e=>{if(e.key==='Enter')doAuth(false)};
+$('out').onclick=()=>{tmStop();me=null;LS.del('pa_session');$('app').hidden=true;$('auth').hidden=false};
+function aliasKey(){return 'pa_al_'+me}
+function getAl(){try{return JSON.parse(LS.get(aliasKey())||'[]')}catch(e){return[]}}
+function saveAlias(a,l){const L=getAl();L.unshift({a,l,t:Date.now()});LS.set(aliasKey(),JSON.stringify(L.slice(0,50)));renderSaved()}
+function renderSaved(){
+  const box=$('sv');box.textContent='';const L=getAl();
+  if(!L.length){const p=document.createElement('p');p.className='hint';p.textContent='Belum ada alias. Tekan Buat email sekarang.';box.appendChild(p);return}
+  L.forEach((x,i)=>{
+    const d=document.createElement('div');d.className='item';
+    const c=document.createElement('code');c.textContent=x.a+(x.l?'  ('+x.l+')':'');
+    const g=document.createElement('span');g.style.cssText='display:flex;gap:6px;flex-wrap:wrap';
+    const b1=document.createElement('button');b1.className='btn sec';b1.textContent='Salin';b1.onclick=()=>copy(x.a);
+    const a=document.createElement('a');a.className='btn sec';a.textContent='Buka inbox';a.target='_blank';a.rel='noopener';a.href='https://mail.google.com/mail/u/0/#search/to%3A'+encodeURIComponent(x.a);
+    const b2=document.createElement('button');b2.className='btn sec';b2.textContent='Hapus';b2.onclick=()=>{const l=getAl();l.splice(i,1);LS.set(aliasKey(),JSON.stringify(l));renderSaved()};
+    g.append(b1,a,b2);d.append(c,g);box.appendChild(d);
+  });
+}
+
+/* ---------- Email sementara (mail.tm) ---------- */
+const TMS=['https://api.mail.tm','https://api.mail.gw'];
+let tmBase=TMS[0];
+let tmAcc=null,tmTimer=null;
+const tmRnd=(n,s)=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>s[x%s.length]).join('');
+function tmSave(){LS.set('pa_tm_'+me,JSON.stringify(tmAcc))}
+async function tmApi(path,opt={}){
+  const h={Accept:'application/json'};
+  if(opt.body)h['Content-Type']='application/json';
+  if(tmAcc&&tmAcc.token)h.Authorization='Bearer '+tmAcc.token;
+  const r=await fetch(tmBase+path,{...opt,headers:h});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  return r.status===204?null:r.json();
+}
+async function tmCreate(){
+  $('tme').textContent='';$('tmk').disabled=true;
+  const errs=[];
+  for(const b of TMS){
+    try{
+      tmBase=b;tmAcc=null;
+      const d=await tmApi('/domains');
+      const dom=(d['hydra:member']||d.member||[]).find(x=>x.isActive!==false);
+      if(!dom)throw new Error('tidak ada domain');
+      const address=tmRnd(10,'abcdefghjkmnpqrstuvwxyz23456789')+'@'+dom.domain;
+      const password=tmRnd(16,'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789');
+      const created=await tmApi('/accounts',{method:'POST',body:JSON.stringify({address,password})});
+      const t=await tmApi('/token',{method:'POST',body:JSON.stringify({address,password})});
+      tmAcc={address,password,id:created.id,token:t.token,base:b};
+      tmSave();tmShow();$('tmk').disabled=false;return;
+    }catch(e){errs.push(b.replace('https://api.','')+': '+e.message)}
+  }
+  tmAcc=null;
+  $('tme').textContent='Gagal membuat email ('+errs.join('; ')+'). "Failed to fetch" berarti jaringanmu memblokir layanannya: coba data seluler atau Wi-Fi lain, matikan VPN, pemblokir iklan, dan Private DNS.';
+  $('tmk').disabled=false;
+}
+function tmShow(){
+  $('tmhome').hidden=true;$('tmbox').hidden=false;$('tmad').textContent=tmAcc.address;
+  tmRefresh();clearInterval(tmTimer);tmTimer=setInterval(tmRefresh,8000);
+}
+function tmStop(){clearInterval(tmTimer);tmAcc=null;$('tmbox').hidden=true;$('tmrd').hidden=true;$('tmhome').hidden=false}
+function tmLoad(){
+  tmStop();
+  try{const s=JSON.parse(LS.get('pa_tm_'+me)||'null');if(s&&s.token){tmAcc=s;tmBase=s.base||TMS[0];tmShow()}}catch(e){}
+}
+async function tmRefresh(){
+  if(!tmAcc)return;
+  try{
+    const d=await tmApi('/messages');
+    const L=d['hydra:member']||d.member||[];
+    $('tmst').textContent='Diperbarui '+new Date().toLocaleTimeString();
+    const box=$('tmls');box.textContent='';
+    if(!L.length){const p=document.createElement('p');p.className='hint';p.textContent='Belum ada pesan. Diperiksa otomatis tiap 8 detik.';box.appendChild(p);return}
+    L.forEach(m=>{
+      const e=document.createElement('div');e.className='m';e.tabIndex=0;
+      const b=document.createElement('b');b.textContent=m.subject||'(tanpa subjek)';
+      const s=document.createElement('small');s.textContent='Dari '+((m.from&&m.from.address)||'?')+' - '+(m.intro||'');
+      e.append(b,s);e.onclick=()=>tmOpen(m.id);e.onkeydown=k=>{if(k.key==='Enter')tmOpen(m.id)};
+      box.appendChild(e);
+    });
+  }catch(e){$('tmst').textContent='Gagal memuat pesan'}
+}
+async function tmOpen(id){
+  try{
+    const m=await tmApi('/messages/'+id);
+    let txt=m.text;
+    if(!txt&&m.html){const h=Array.isArray(m.html)?m.html.join(''):m.html;txt=new DOMParser().parseFromString(h,'text/html').body.textContent}
+    $('tmsj').textContent=m.subject||'(tanpa subjek)';
+    $('tmfr').textContent='Dari '+((m.from&&m.from.address)||'?');
+    $('tmbody').textContent=txt||'(kosong)';
+    $('tmbox').hidden=true;$('tmrd').hidden=false;
+  }catch(e){$('tmst').textContent='Gagal membuka pesan'}
+}
+$('tmbk').onclick=()=>{$('tmrd').hidden=true;$('tmbox').hidden=false};
+$('tmk').onclick=tmCreate;$('tmrf').onclick=tmRefresh;
+$('tmcp').onclick=()=>copy(tmAcc.address);
+$('tmdel').onclick=async()=>{
+  if(!confirm('Hapus email ini beserta semua pesannya?'))return;
+  try{await tmApi('/accounts/'+tmAcc.id,{method:'DELETE'})}catch(e){}
+  LS.del('pa_tm_'+me);tmStop();
+};
+{const s=LS.get('pa_session');if(s&&users()[s])enter(s)}
+</script>
+</body>
+</html>
